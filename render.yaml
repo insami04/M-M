@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: m-m-audio-extractor
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/history
+    envVars:
+      - key: MM_DOWNLOADS_DIR
+        value: /app/downloads
+      - key: MM_TEMP_DIR
+        value: /app/temp

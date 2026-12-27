@@ -1,0 +1,51 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "M-M: FastAPI (uvicorn --reload)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--reload",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "MM_DOWNLOADS_DIR": "${workspaceFolder}/downloads",
+        "MM_TEMP_DIR": "${workspaceFolder}/temp"
+      },
+      "jinja": true,
+      "justMyCode": true
+    },
+    {
+      "name": "M-M: Extractor CLI (probe)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app/services/extractor.py",
+      "args": [
+        "${input:videoUrl}",
+        "--probe-only",
+        "--json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      },
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "videoUrl",
+      "type": "promptString",
+      "description": "테스트할 동영상 URL을 입력하세요",
+      "default": "https://example.com/watch?v=demo"
+    }
+  ]
+}
